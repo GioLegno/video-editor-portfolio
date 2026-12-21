@@ -61,7 +61,7 @@ export default function PortfolioCarousel({ videos, categories }) {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsDropdownOpen((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-sm font-semibold transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4 text-red-600" />
               <span>{activeCategory}</span>
@@ -74,7 +74,7 @@ export default function PortfolioCarousel({ videos, categories }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-zinc-200 shadow-xl py-2 z-30"
+                  className="absolute right-0 mt-2 w-48 rounded-[5px] bg-white border border-zinc-200 shadow-xl py-2 z-30"
                 >
                   {categories.map((cat) => (
                     <button
@@ -108,7 +108,7 @@ export default function PortfolioCarousel({ videos, categories }) {
                 onClick={handlePrev}
                 disabled={page === 0}
                 aria-label="Anterior"
-                className="w-10 h-10 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-900 disabled:hover:border-zinc-200 transition-all cursor-pointer disabled:cursor-not-allowed"
+                className="w-10 h-10 rounded-[5px] border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-900 disabled:hover:border-zinc-200 transition-all cursor-pointer disabled:cursor-not-allowed"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -116,7 +116,7 @@ export default function PortfolioCarousel({ videos, categories }) {
                 onClick={handleNext}
                 disabled={page >= maxPage}
                 aria-label="Siguiente"
-                className="w-10 h-10 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-900 disabled:hover:border-zinc-200 transition-all cursor-pointer disabled:cursor-not-allowed"
+                className="w-10 h-10 rounded-[5px] border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-900 disabled:hover:border-zinc-200 transition-all cursor-pointer disabled:cursor-not-allowed"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
