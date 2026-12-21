@@ -9,9 +9,8 @@ export default function ArrowFillButton({
     <a
       href={href}
       onClick={onClick}
-      className="group relative inline-flex items-center justify-between gap-4 overflow-hidden rounded-lg border border-zinc-950 bg-white pl-5 pr-2 py-2 text-sm font-semibold transition-colors duration-300 hover:border-red-600"
+      className="group relative inline-flex items-center justify-between gap-4 overflow-hidden rounded-[5px] border border-zinc-950 bg-white pl-5 pr-2 py-2 text-sm font-semibold transition-colors duration-300 hover:border-red-600"
     >
-      
       {/* Capa base: texto NEGRO que pasa rápido a BLANCO sincronizado con la ola */}
       <span className="relative z-10 text-zinc-950 transition-colors duration-150 group-hover:text-white">
         {btnText}

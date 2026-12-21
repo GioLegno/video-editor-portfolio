@@ -157,7 +157,7 @@ export default function App() {
         {/* 3. CARRUSEL DE TRABAJOS CON FILTRO DESPLEGABLE */}
         <PortfolioCarousel videos={VIDEOS} categories={CATEGORIES} />
 
-        {/* 4. SERVICIOS (2 pilares con bordes 5px) */}
+        {/* 4. SERVICIOS (2 pilares con 2/3 texto + 1/3 imagen) */}
         <section id="servicios" className="py-16 border-t border-zinc-200">
           <div className="mb-10">
             <h2 className="text-3xl md:text-4xl font-black tracking-tight text-zinc-950">
@@ -166,24 +166,52 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-[5px] bg-zinc-50 border border-zinc-200 space-y-3">
-              <div className="w-10 h-10 rounded-[5px] bg-red-600 text-white flex items-center justify-center">
-                <Film className="w-5 h-5" />
+            {/* Tarjeta 1: Edición Dinámica */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 rounded-[5px] bg-zinc-50 border border-zinc-200 overflow-hidden">
+              <div className="sm:col-span-2 p-6 space-y-3 flex flex-col justify-center">
+                <div className="w-10 h-10 rounded-[5px] bg-red-600 text-white flex items-center justify-center">
+                  <Film className="w-5 h-5" />
+                </div>
+                <h3 className="font-bold text-lg text-zinc-950">
+                  Edición Dinámica
+                </h3>
+                <p className="text-sm text-zinc-600 leading-relaxed">
+                  Cortes precisos, ritmo visual y ganchos en los primeros 3
+                  segundos para evitar que la audiencia deslice.
+                </p>
               </div>
-              <h3 className="font-bold text-lg text-zinc-950">Edición Dinámica</h3>
-              <p className="text-sm text-zinc-600 leading-relaxed">
-                Cortes precisos, ritmo visual y ganchos en los primeros 3 segundos para evitar que la audiencia deslice.
-              </p>
+              <div className="sm:col-span-1 bg-zinc-200 min-h-[160px] sm:min-h-full">
+                {/* Cuando te pase las fotos, cambias el src por "/servicios/edicion.jpg" */}
+                <img
+                  src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80"
+                  alt="Edición dinámica en línea de tiempo"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
 
-            <div className="p-6 rounded-[5px] bg-zinc-50 border border-zinc-200 space-y-3">
-              <div className="w-10 h-10 rounded-[5px] bg-red-600 text-white flex items-center justify-center">
-                <Sparkles className="w-5 h-5" />
+            {/* Tarjeta 2: Motion y Subtítulos */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 rounded-[5px] bg-zinc-50 border border-zinc-200 overflow-hidden">
+              <div className="sm:col-span-2 p-6 space-y-3 flex flex-col justify-center">
+                <div className="w-10 h-10 rounded-[5px] bg-red-600 text-white flex items-center justify-center">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <h3 className="font-bold text-lg text-zinc-950">
+                  Motion y Subtítulos
+                </h3>
+                <p className="text-sm text-zinc-600 leading-relaxed">
+                  Gráficos en movimiento, subtítulos animados y diseño sonoro
+                  profesional para destacar tu marca.
+                </p>
               </div>
-              <h3 className="font-bold text-lg text-zinc-950">Motion y Subtítulos</h3>
-              <p className="text-sm text-zinc-600 leading-relaxed">
-                Gráficos en movimiento, subtítulos animados y diseño sonoro profesional para destacar tu marca.
-              </p>
+              <div className="sm:col-span-1 bg-zinc-200 min-h-[160px] sm:min-h-full">
+                {/* Cuando te pase las fotos, cambias el src por "/servicios/motion.jpg" */}
+                <img
+                  src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80"
+                  alt="Motion graphics y subtítulos"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </section>
