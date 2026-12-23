@@ -1,4 +1,5 @@
-import { Play, Mail, MessageCircle, Film, Sparkles } from "lucide-react";
+import { useState, useRef } from "react";
+import { Mail, MessageCircle, Film, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { motion } from "motion/react";
 import FloatingLogos from "./components/floatings_logos";
 import PortfolioCarousel from "./components/porfolio_carrusel";
@@ -60,10 +61,19 @@ const VIDEOS = [
 const CATEGORIES = ["Todos", "Reels", "Comerciales", "Corporativo"];
 
 export default function App() {
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
+
+  const toggleSound = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+
   return (
     <div className="min-h-screen bg-white text-zinc-900 font-sans selection:bg-red-600 selection:text-white pb-12">
-      {/* 1. NAVBAR (Pestaña negra centrada pegada arriba) */}
-      <header className="sticky top-0 z-40 flex justify-center pointer-events-none">
+      {/* 1. NAVBAR (Flotando encima del video, pegada arriba) */}
+      <header className="fixed top-0 left-0 right-0 z-40 flex justify-center pointer-events-none">
         <nav className="pointer-events-auto bg-zinc-950 text-zinc-300 px-4 md:px-6 h-12 rounded-b-[5px] shadow-lg flex items-center gap-3 md:gap-5 text-sm font-medium">
           <a
             href="#"
@@ -92,66 +102,72 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6">
-        {/* 2. HERO DIVIDIDA */}
-        <section className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Izquierda: Mensaje comercial (7 columnas) */}
-          <motion.div
+      {/* 2. HERO FULL-WIDTH CON VIDEO DE FONDO (fuera del main) */}
+      <section className="relative w-full min-h-[90vh] flex items-center justify-center overflow-hidden bg-zinc-950">
+        {/* Video de fondo (pared en loop) */}
+        <video
+          ref={videoRef}
+          src="/showreel-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        {/* Overlay oscuro para que el texto siempre se lea bien */}
+        <div className="absolute inset-0 bg-black/55" />
+
+        {/* Contenido adelante */}
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-8 pt-12">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2.5 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-zinc-300"
+          >
+            <span className="w-2 h-2 bg-red-600" />
+            Disponible para proyectos B2B
+          </motion.p>
+
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05]"
           >
-            <p className="inline-flex items-center gap-2.5 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-zinc-500">
-              <span className="w-2 h-2 bg-red-600" />
-              Disponible para proyectos B2B
-            </p>
+            Edición de video que{" "}
+            <span className="text-red-500">retiene atención</span> y hace crecer
+            marcas.
+          </motion.h1>
 
-            <h1 className="text-4xl md:text-6xl font-black tracking-tight text-zinc-950 leading-[1.08]">
-              Edición de video que{" "}
-              <span className="text-red-600">retiene atención</span> y hace
-              crecer marcas.
-            </h1>
-
-            <p className="text-lg text-zinc-600 max-w-xl leading-relaxed">
-              Transformo material en bruto en piezas dinámicas para empresas,
-              redes sociales y campañas publicitarias. Ritmo, color y sonido
-              pensados para convertir.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-3">
-              <ArrowFillButton btnText="Pedir presupuesto" href="#contacto" />
-              <ArrowFillButton btnText="Ver trabajos" href="#trabajos" />
-            </div>
-          </motion.div>
-
-          {/* Derecha: Showreel (5 columnas) */}
+          {/* Botones provisorios acá abajo hasta que los reubiquemos */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex flex-wrap items-center justify-center gap-3 pt-2"
           >
-            <div className="relative group aspect-video lg:aspect-[4/3] rounded-[5px] bg-zinc-950 overflow-hidden shadow-2xl border border-zinc-200 flex items-center justify-center cursor-pointer">
-              {/* Etiqueta superior tipo cámara */}
-              <div className="absolute top-4 left-4 flex items-center gap-2 bg-black/60 backdrop-blur-sm text-white text-[11px] font-mono px-2.5 py-1 rounded-[3px]">
-                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-                SHOWREEL 2026
-              </div>
-
-              {/* Botón Play central */}
-              <div className="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg shadow-red-600/40 group-hover:scale-110 transition-transform duration-300">
-                <Play className="w-7 h-7 fill-white ml-1" />
-              </div>
-
-              {/* Texto inferior */}
-              <p className="absolute bottom-4 text-xs text-zinc-400 font-medium tracking-wide">
-                Reproducir compilado (0:45)
-              </p>
-            </div>
+            <ArrowFillButton btnText="Pedir presupuesto" href="#contacto" />
+            <ArrowFillButton btnText="Ver trabajos" href="#trabajos" />
           </motion.div>
-        </section>
+        </div>
 
+        {/* Botón discreto de sonido abajo a la derecha */}
+        <button
+          onClick={toggleSound}
+          aria-label={isMuted ? "Activar sonido" : "Silenciar"}
+          className="absolute bottom-6 right-6 z-20 p-2.5 rounded-[5px] bg-black/60 hover:bg-black/80 text-white border border-white/15 backdrop-blur-sm transition-colors cursor-pointer"
+        >
+          {isMuted ? (
+            <VolumeX className="w-5 h-5" />
+          ) : (
+            <Volume2 className="w-5 h-5" />
+          )}
+        </button>
+      </section>
+
+      <main className="max-w-6xl mx-auto px-6">
         <FloatingLogos />
 
         {/* 3. CARRUSEL DE TRABAJOS CON FILTRO DESPLEGABLE */}
